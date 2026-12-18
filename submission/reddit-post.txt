@@ -1,9 +1,0 @@
-Suggested subreddit: r/aiagents (check current rules; alternatives: r/llmdevs, r/sideproject, r/aimemory)
-Post type: Link
-Title: Teaching a DevOps agent to remember verified incidents with Hindsight
-URL: [YOUR_PUBLIC_ARTICLE_URL]
-
-Optional first comment:
-I built IncidentIQ to test a specific idea: teach an incident assistant from verified postmortems, rather than storing its own speculation. The UI compares baseline triage with recalled historical evidence. It has a local test mode and a real Hindsight SDK adapter for retain, recall and reflect. I'd love feedback on the evidence quality and how you would evaluate repeated-incident retrieval.
-
-Repo: [YOUR_PUBLIC_GITHUB_URL]

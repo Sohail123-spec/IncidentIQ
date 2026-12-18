@@ -1,3 +1,0 @@
-First comment: [YOUR_PUBLIC_ARTICLE_URL]
-Second comment: https://github.com/vectorize-io/hindsight
-Tag Code.in using LinkedIn's actual mention picker before posting. Replace the live-test sentence only after recording genuine Hindsight behavior.
