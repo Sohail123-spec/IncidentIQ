@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>IncidentIQ — Incident Intelligence</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand"><span class="logo"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3 29 10v12l-13 7L3 22V10z" stroke="currentColor" stroke-width="2"/><path d="M7 16h5l3-6 4 12 3-6h4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div>Incident<span>IQ</span><small>DEVOPS INTELLIGENCE</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav active" data-page="investigate"><span>⌁</span> Investigate</button>
+  <button class="nav" data-page="learn"><span>＋</span> Retain resolution</button>
+  <button class="nav" data-page="history"><span>◫</span> Memory bank</button>
+  <div class="sidebar-bottom"><div class="engine"><i></i><div><strong id="side-mode">Loading engine</strong><small id="side-bank">Checking configuration</small></div></div><div class="footer-note">Human-led incident response.<br>Recommendations, not execution.</div></div>
+</aside>
+<main>
+<header><div class="crumb">Operations <span>/</span> <b id="crumb">Investigate</b></div><div class="header-right"><span class="mode" id="mode">Loading…</span><span class="avatar">IQ</span></div></header>
+<section class="content">
+<div class="hero"><div><div class="eyebrow"><span class="pulse"></span> INCIDENT RESPONSE WORKSPACE</div><h1 id="page-title">Investigate with context.</h1><p id="page-sub">Every incident teaches. Every resolution makes the next one faster.</p></div><button class="secondary" id="load-recurrence">Load sample incident <span>↗</span></button></div>
+<div class="stats"><article><div class="metric-label">Retained incidents <span>◫</span></div><strong id="stat-synced">—</strong><small>Available to current engine</small></article><article><div class="metric-label">Services observed <span>▤</span></div><strong id="stat-services">—</strong><small>Across recorded postmortems</small></article><article><div class="metric-label">Pending memory sync <span>↻</span></div><strong id="stat-pending">—</strong><small>Records awaiting retention</small></article></div>
+<div id="notice" role="status"></div>
+<div class="page" id="investigate">
+  <div class="panel incident-form"><div class="panel-title"><div><h2>New incident</h2><p>Describe observed signals, not assumed causes.</p></div><span class="step-tag">INPUT</span></div>
+  <form id="investigation-form">
+    <div class="form-grid"><label>Service<input name="service" required placeholder="payments-api" maxlength="100"></label><label>Severity<select name="severity"><option>P1</option><option selected>P2</option><option>P3</option><option>P4</option></select></label></div>
+    <label>Incident title<input name="title" required maxlength="180" placeholder="e.g. Checkout returns 503"></label>
+    <label>Symptoms<textarea name="symptoms" required maxlength="4000" rows="3" placeholder="Errors, timing, affected systems and observed metrics…"></textarea></label>
+    <label>Relevant logs <small>optional · sanitize secrets</small><textarea name="logs" maxlength="4000" class="mono" rows="3" placeholder="ERROR …"></textarea></label>
+    <div class="actions"><button class="secondary" type="submit" data-memory="false">Baseline only</button><button class="primary" type="submit" data-memory="true">Investigate with memory <span>→</span></button></div>
+  </form></div>
+  <div class="panel workflow"><div class="panel-title"><div><h2>Learning loop</h2><p>Verified knowledge, not unchecked guesses.</p></div></div>
+    <div class="timeline"><div><span>1</span><section><strong>Observe</strong><p>Capture the service, symptoms and logs.</p></section></div><div><span>2</span><section><strong>Recall</strong><p>Retrieve relevant resolved incidents.</p></section></div><div><span>3</span><section><strong>Reflect</strong><p>Form evidence-backed leads and safe next steps.</p></section></div><div><span>4</span><section><strong>Retain</strong><p>Save only verified root cause and outcome.</p></section></div></div>
+    <div class="callout"><strong>Try the learning loop</strong><p>Run the sample incident baseline, retain the earlier verified resolution, then investigate again with memory.</p><button class="linkbutton" id="go-learn">Load historical resolution →</button></div>
+  </div>
+  <div class="panel comparison"><div class="panel-title"><div><h2>Before / after</h2><p>Compare triage against knowledge from prior incidents.</p></div><span class="step-tag">EVIDENCE</span></div>
+    <div class="compare-grid"><article><div class="compare-title"><span class="dot gray"></span><b>Without memory</b></div><div class="result" id="baseline-result"><p class="empty">Run baseline only to see general triage.</p></div></article><article><div class="compare-title"><span class="dot green"></span><b>With memory</b></div><div class="result" id="memory-result"><p class="empty">Investigate with memory to recall prior resolutions.</p></div></article></div>
+    <div id="evidence"></div>
+  </div>
+</div>
+<div class="page hidden" id="learn">
+  <div class="panel full"><div class="panel-title"><div><h2>Verified incident postmortem</h2><p>Record the facts confirmed by a human responder.</p></div><select id="historical-preset"><option value="">Load synthetic example…</option></select></div>
+    <form id="resolution-form"><div class="form-grid"><label>Service<input name="service" required maxlength="100"></label><label>Severity<select name="severity"><option>P1</option><option selected>P2</option><option>P3</option><option>P4</option></select></label></div><label>Incident title<input name="title" required maxlength="180"></label><label>Observed symptoms<textarea name="symptoms" required maxlength="4000" rows="3"></textarea></label><label>Relevant logs <small>optional · sanitize secrets</small><textarea name="logs" class="mono" maxlength="4000" rows="2"></textarea></label><div class="form-grid"><label>Confirmed root cause<textarea name="cause" required maxlength="2000" rows="3"></textarea></label><label>Applied resolution<textarea name="resolution" required maxlength="3000" rows="3"></textarea></label></div><div class="form-grid"><label>Verification evidence<textarea name="verification" required maxlength="2000" rows="3"></textarea></label><label>Lesson for future incidents<textarea name="lesson" required maxlength="2000" rows="3"></textarea></label></div><label class="check"><input type="checkbox" name="confirmed" required> I confirm these facts and the recovery outcome are verified (synthetic facts for sample incidents).</label><button class="primary" type="submit">Retain verified resolution →</button></form>
+  </div>
+</div>
+<div class="page hidden" id="history"><div class="panel full"><div class="panel-title"><div><h2>Incident memories</h2><p>Persistent postmortems and their retention status.</p></div><button class="secondary" id="refresh-history">Refresh</button></div><div id="history-list"></div></div></div>
+<div class="bottom">IncidentIQ <span>·</span> The Self-Learning DevOps Intelligence Agent</div>
+</section>
+</main>
+</div><script src="/static/app.js"></script></body></html>

@@ -1,0 +1,51 @@
+{
+  "engine": "offline",
+  "synthetic": true,
+  "baseline": {
+    "recommendation": "Current root cause is unknown. Start with read-only checks:\n1. Confirm scope, error rate, latency and affected users for payments-api.\n2. Correlate onset with deployment/configuration changes and dependency health.\n3. Inspect logs, saturation metrics and traces; compare with a known-good interval.\n4. Escalate according to severity P1; obtain approval before changes.\n5. Verify recovery using service-level metrics and representative requests.",
+    "evidence": [],
+    "trace": [
+      "Observe",
+      "Memory disabled",
+      "Baseline triage"
+    ],
+    "mode": "baseline"
+  },
+  "empty_memory": {
+    "recommendation": "Current root cause is unknown. Start with read-only checks:\n1. Confirm scope, error rate, latency and affected users for payments-api.\n2. Correlate onset with deployment/configuration changes and dependency health.\n3. Inspect logs, saturation metrics and traces; compare with a known-good interval.\n4. Escalate according to severity P1; obtain approval before changes.\n5. Verify recovery using service-level metrics and representative requests.",
+    "evidence": [],
+    "trace": [
+      "Observe",
+      "Recall (0 memories)",
+      "No match \u00b7 baseline"
+    ],
+    "mode": "offline"
+  },
+  "retained": {
+    "id": "INC-D04B62F70F",
+    "sync": "offline",
+    "message": "Verified incident saved and retained."
+  },
+  "after_retention": {
+    "recommendation": "Historical lead: A connection leak in the new checkout release exhausted the database connection pool.\n\nSuggested investigation: Check pool saturation and recent checkout deployments before scaling the database.\n\nPreviously successful remediation (not authorization): Roll back the faulty release after authorization; fix the missing connection close in the checkout path.\n\nPreviously used verification: Staging load test showed no connection leak; checkout success rate returned to baseline and pool occupancy stabilized.\n\nConfirm that current telemetry supports this hypothesis. Do not apply the historical fix blindly.",
+    "evidence": [
+      {
+        "id": "INC-D04B62F70F",
+        "text": "Verified postmortem INC-D04B62F70F | service: payments-api | incident: Checkout returns 503 after deployment | observed symptoms: HTTP 503 errors after deployment; connection pool exhausted; database CPU normal; requests time out. | logs: ERROR HikariPool-1 - Connection is not available, request timed out after 30000ms | confirmed cause: A connection leak in the new checkout release exhausted the database connection pool. | applied resolution: Roll back the faulty release after authorization; fix the missing connection close in the checkout path. | verification: Staging load test showed no connection leak; checkout success rate returned to baseline and pool occupancy stabilized. | future lesson: Check pool saturation and recent checkout deployments before scaling the database.",
+        "score": 0.803,
+        "service": "payments-api",
+        "cause": "A connection leak in the new checkout release exhausted the database connection pool.",
+        "resolution": "Roll back the faulty release after authorization; fix the missing connection close in the checkout path.",
+        "verification": "Staging load test showed no connection leak; checkout success rate returned to baseline and pool occupancy stabilized.",
+        "lesson": "Check pool saturation and recent checkout deployments before scaling the database.",
+        "title": "Checkout returns 503 after deployment"
+      }
+    ],
+    "trace": [
+      "Observe",
+      "Recall (1 memories)",
+      "Reflect"
+    ],
+    "mode": "offline"
+  }
+}

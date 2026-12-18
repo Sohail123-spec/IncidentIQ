@@ -1,0 +1,10 @@
+digraph G {
+ graph [bgcolor="#101823",pad=0.35,rankdir=TB,fontname="DejaVu Sans",label="IncidentIQ — verified incident memory loop",labelloc=t,fontsize=22,fontcolor="#e4eef9",nodesep=.42,ranksep=.55];
+ node [shape=box,style="rounded,filled",fillcolor="#1B2A3A",color="#53718A",fontcolor="#E1EDF7",fontname="DejaVu Sans",fontsize=12,margin=".22,.16"];
+ edge [color="#78A2BA",fontcolor="#A9C3D8",fontname="DejaVu Sans",fontsize=10,arrowsize=.8];
+ UI[label="Responder\nWeb dashboard"]; API[label="FastAPI\nValidate + orchestrate"]; baseline[label="Baseline\nGeneral triage"]; db[label="SQLite ledger\nVerified postmortems + sync",fillcolor="#20344A"];
+ mem[label="Memory adapter\nExplicit engine selection"];
+ hs[label="Hindsight bank\nretain • recall • reflect",fillcolor="#173F3C",color="#56DDB4"]; local[label="Offline engine\nLexical retrieval + template",fillcolor="#273743"];
+ result[label="Evidence + recommendations\nHuman approval required",fillcolor="#203D39",color="#56DDB4"];
+ UI -> API [label="incident"]; API -> baseline [label="no memory"]; baseline -> result; API -> mem [label="recall"]; API -> db [label="verified resolution"]; db -> mem [label="retain"]; mem -> hs [label="live"]; mem -> local [label="offline"]; hs -> result [label="reflection"]; local -> result [label="historical lead"]; result -> UI [label="review",constraint=false,color="#56DDB4"];
+}

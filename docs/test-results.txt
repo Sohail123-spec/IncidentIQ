@@ -1,0 +1,48 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_before_after_and_persistence (test_agent.AgentTests.test_before_after_and_persistence) ... INFO:httpx:HTTP Request: POST http://testserver/api/investigate "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://testserver/api/resolve "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://testserver/api/investigate "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://testserver/api/investigate "HTTP/1.1 200 OK"
+ok
+test_hindsight_failure_not_silently_fallback (test_agent.AgentTests.test_hindsight_failure_not_silently_fallback) ... ERROR:incidentiq:Memory investigation failed
+Traceback (most recent call last):
+  File "/workspace/scratch/d299e9a806d1/IncidentIQ/app.py", line 128, in investigate
+    mem=adapter()
+        ^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+RuntimeError: offline
+INFO:httpx:HTTP Request: POST http://testserver/api/investigate "HTTP/1.1 503 Service Unavailable"
+INFO:httpx:HTTP Request: POST http://testserver/api/investigate "HTTP/1.1 200 OK"
+ok
+test_requires_confirmation (test_agent.AgentTests.test_requires_confirmation) ... INFO:httpx:HTTP Request: POST http://testserver/api/resolve "HTTP/1.1 422 Unprocessable Entity"
+INFO:httpx:HTTP Request: GET http://testserver/api/history "HTTP/1.1 200 OK"
+ok
+test_sdk_adapter_contract (test_agent.AgentTests.test_sdk_adapter_contract) ... ok
+test_sync_error_explicit_and_retry (test_agent.AgentTests.test_sync_error_explicit_and_retry) ... ERROR:incidentiq:Retain failed for INC-8135967A8E
+Traceback (most recent call last):
+  File "/workspace/scratch/d299e9a806d1/IncidentIQ/app.py", line 84, in sync_record
+    adapter().retain(record)
+  File "/workspace/scratch/d299e9a806d1/IncidentIQ/tests/test_agent.py", line 46, in retain
+    def retain(self,row): raise RuntimeError("service unavailable")
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: service unavailable
+INFO:httpx:HTTP Request: POST http://testserver/api/resolve "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://testserver/api/status "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://testserver/api/history/INC-8135967A8E/retry "HTTP/1.1 200 OK"
+ok
+test_unrelated_synthetic_event (test_agent.AgentTests.test_unrelated_synthetic_event) ... INFO:httpx:HTTP Request: POST http://testserver/api/resolve "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://testserver/api/investigate "HTTP/1.1 200 OK"
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.052s
+
+OK

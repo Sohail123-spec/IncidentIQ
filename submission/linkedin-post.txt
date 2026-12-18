@@ -1,0 +1,15 @@
+An incident assistant can give good advice and still forget yesterday's fix.
+
+I built IncidentIQ to connect verified postmortems to the next investigation using Hindsight agent memory.
+
+The workflow:
+• Record symptoms, confirmed cause, fix and recovery evidence.
+• Retain the verified resolution.
+• Recall similar incidents and inspect their evidence.
+• Reflect on possible causes without executing changes.
+
+In a synthetic checkout example, the offline test moved from generic 503 triage to a specific historical connection-leak lead. Live Hindsight verification is the next step.
+
+Code: [YOUR_PUBLIC_GITHUB_URL]
+
+#Hindsight #AgentMemory #AIAgents #DevOps
